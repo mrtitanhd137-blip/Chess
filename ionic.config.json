@@ -1,0 +1,7 @@
+{
+  "name": "proyecto_final_carrito",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
