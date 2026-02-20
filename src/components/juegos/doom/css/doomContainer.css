@@ -1,0 +1,356 @@
+/* Contenedor principal */
+.doom-hero {
+  position: relative;
+  width: 100%;
+}
+
+/* Contenedor imagen principal con video */
+.doom-video-container {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+/* Video arriba ocupando todo el ancho */
+.doom-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card encima de la imagen */
+.doom-card {
+  position: absolute;
+  top: 21%; /* distancia desde arriba del video */
+  right: 450px; /* distancia desde la derecha */
+  width: 400px;
+  height: 300px;
+  background: rgba(210, 210, 210, 0.85);
+  padding: 20px;
+  border-radius: 12px;
+  color: rgb(0, 0, 0);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  z-index: 10; 
+}
+
+.doom-card h1 {
+  margin-bottom: 8px;
+}
+
+.edition {
+  color: #5b5b5b;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+
+/* Botón añadir carrito y Comprar ahora*/
+
+.botones {
+  display: flex;
+  flex-direction: column;
+  gap: 5px; 
+}
+
+.add-to-cart{
+  display: block;
+  background-color: rgb(49, 188, 107);
+  width: 100%;
+  margin-top: 35px;
+  padding: 10px 20px;
+  border-radius: 5px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+
+.add-to-cart:hover {
+  background-color: rgb(47, 129, 47);
+}
+
+.buy-now {
+  background-color: rgb(187, 0, 255);
+  display: block;
+  width: 100%;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+
+.buy-now:hover {
+  background-color: rgb(255, 0, 255);
+}
+
+.doom-nombre {
+  margin-left: 245px;
+  font-size: 2.0rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  padding-top: 20px;
+}
+
+/* ============================= */
+/* CARRUSEL */
+/* ============================= */
+
+.doom-carousel {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  bottom: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ventana visible del carrusel */
+.carousel-window {
+  width: 77%;
+  height: 80%;
+  overflow: hidden;
+  margin-top: 185px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Track que contiene las 4 imágenes */
+.carousel-track {
+  display: flex;
+  gap: 10px;
+  height: 100%;
+  width: 100%;              /* IMPORTANTE */
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Cada imagen ocupa 1/4 del espacio */
+.carousel-track img {
+  flex: 0 0 calc((100% - 30px) / 4);
+  height: 50%;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Botones del carrusel */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  font-size: 2rem;
+  padding: 4px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.carousel-btn.left {
+  left: 8%;
+}
+
+.carousel-btn.right {
+  right: 8%;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* ============================= */
+/* MODAL IMAGEN GRANDE */
+/* ============================= */
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+.image-modal-content {
+  position: relative;
+  animation: scaleIn 0.3s ease;
+}
+
+.image-modal-content img {
+  max-width: 80vw;
+  max-height: 80vh;
+  border-radius: 10px;
+}
+
+.close-btn {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: white;
+  color: black;
+  border-radius: 50%;
+  padding: 5px 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+/* Contenedor individual */
+.carousel-item {
+  position: relative;
+  flex: 0 0 calc((100% - 30px) / 4);
+  height: 50%;
+  cursor: pointer;
+}
+
+/* Imagen normal */
+.carousel-item img:first-child {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Icono play centrado */
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Efecto hover */
+.carousel-item:hover .play-overlay {
+  transform: translate(-50%, -50%) scale(1.1);
+  opacity: 1;
+}
+
+/* Contenedor padre: flexbox para descripción y game details */
+.doom-info-container {
+  display: flex;
+  gap: 50px;              /* espacio entre left y right */
+  margin-left: 250px;      /* alineación con carrusel */
+  margin-top: -150px;     /* ajusta para acercar al carrusel */
+  margin-bottom: 80px;    /* espacio debajo si quieres */
+}
+
+/* Lado izquierdo */
+.doom-description {
+  flex: 1;                /* ocupa la mitad del contenedor */
+  max-width: 50%;
+  font-family: Arial, sans-serif;
+  color: #f0f0f0;
+}
+
+.doom-description h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.doom-description p {
+  text-align: justify;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #dcdcdc;
+}
+
+.doom-description-video {
+  margin-top: 20px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* Contenedor para columnas */
+.system-requirements-columns {
+  display: flex;
+  gap: 40px;          /* espacio entre mínimo y recomendado */
+  margin-top: 20px;
+}
+
+/* Cada columna de requisitos */
+.requirements-column {
+  flex: 1;            /* ocupan la misma proporción */
+}
+
+.requirements-column h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #f0f0f0;
+}
+
+.requirements-column ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.requirements-column li {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  color: #dcdcdc;
+}
+/* Lado derecho: Game Details */
+.doom-game-details {
+  flex: 0 0 400px;  
+  padding-left: 50px;    
+  color: #f0f0f0;
+  font-family: Arial, sans-serif;
+}
+
+.doom-game-details h2 {
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.doom-game-details ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+.doom-game-details li {
+  margin-bottom: 40px;
+  font-size: 1.05rem;
+}
+
+/* Game Features */
+.doom-features h2 {
+  margin-left: 50px;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.doom-features ul {
+  list-style-type: disc;
+  padding-left: 0px;
+}
+
+.doom-features li {
+  list-style: none;
+  margin-left: 50px;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+}

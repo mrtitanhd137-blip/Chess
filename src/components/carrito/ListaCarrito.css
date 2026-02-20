@@ -1,0 +1,200 @@
+.fondo-blanco {
+  --background: rgb(255, 255, 255);
+}
+
+.lista-carrito {
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+  padding-top: 30px;
+  padding-left: 270px;
+}
+
+.item-carrito {
+  display: flex;          
+  align-items: center;    
+  gap: 20px;              
+}
+
+.circulo {
+  width: 50px;
+  height: 50px;
+  background-color: rgb(189, 188, 188);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+}
+
+.circulo2 {
+  width: 50px;
+  height: 50px;
+  background-color: rgb(202, 201, 201);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: rgb(160, 159, 159);
+  font-weight: bold;
+}
+
+.texto-carrito {
+  font-size: 18px;
+  color: #000000;
+  font-weight: bold;
+}
+
+.texto-carrito2 {
+  font-size: 18px;
+  color: rgb(160, 159, 159);
+  font-weight: bold;
+ 
+}
+
+
+.caja-juego {
+  margin-left: 70px;
+  margin-top: 2px;
+  width: 800px;
+  background-color: rgb(179, 179, 179);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column; 
+  gap: 15px;
+  padding: 20px;
+  font-weight: bold;
+  font-size: 20px;
+  color: rgb(0, 0, 0);
+  border: #000000 solid 1px;
+}
+
+.titulo-juego {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.contenido-juego {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: flex-start; 
+}
+
+.imagen-juego {
+  width: 250px;
+  height: auto;
+  border-radius: 10px;
+}
+
+.informacion-juego {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1; 
+  gap: 10px;
+}
+
+.fila-arriba {
+  display: flex;
+  padding-top: 10px;
+  justify-content: space-between; 
+  align-items: center;
+}
+
+.fila-abajo {
+  display: flex;
+  padding-top: 10px;
+  gap: 10px; 
+}
+
+.nombre-juego {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.precio-juego {
+  font-size: 18px;
+  font-weight: bold;
+  color: rgb(0,0,0);
+  padding-left: 420px;
+}
+
+.eliminar-juego {
+  width: 30px;
+  height: auto;
+  cursor: pointer;
+}
+
+.boton-home {
+  margin-left: 255px;
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: transparent;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.boton-home:hover {
+  text-decoration: underline;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.layout-carrito {
+  display: flex;
+  gap: 30px;
+  margin-left: 200px;
+  margin-top: 40px;
+}
+
+/* CAJA JUEGO ya la tienes */
+.caja-juego {
+  width: 800px;
+}
+
+/* CAJA RESUMEN */
+.caja-resumen {
+  color: rgb(0, 0, 0);
+  width: 400px;
+  background-color: rgb(179, 179, 179);
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  height: fit-content;
+  border: #000000 solid 1px;
+}
+
+.linea-resumen {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.linea-resumen.total {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* BOTÓN */
+.boton-pago {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background-color: rgb(165, 57, 132);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.boton-pago:hover {
+  background-color: #ff00dd;
+}
